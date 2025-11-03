@@ -33,10 +33,11 @@ class ResultActivity : AppCompatActivity() {
         val name = intent.getStringExtra("characterName")
         val description = intent.getStringExtra("characterDescription")
         val imageUri = intent.getStringExtra("characterImage")?.let { Uri.parse(it) }
+        val userName = intent.getStringExtra("USER_NAME")
 
         ivCharacter.setImageURI(imageUri)
         tvTitle.setText(name)
-        tvDescription.setText(description)
+        tvDescription.setText("$userName" + " " + description)
 
         btRestart.setOnClickListener {
             val intent = Intent(this, MainActivity::class.java)

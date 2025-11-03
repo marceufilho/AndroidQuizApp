@@ -32,6 +32,7 @@ class QuizActivity : AppCompatActivity() {
         val btNext: Button = findViewById<Button>(R.id.btNext)
 
         var answer: Int = -1
+        val userName = intent.getStringExtra("USER_NAME") ?: "Guest"
 
         fun displayCurrentQuestion(){
             textQuestion.text = viewModel.getQuizQuestion().question
@@ -70,6 +71,7 @@ class QuizActivity : AppCompatActivity() {
                 val intent = Intent(this, ResultActivity::class.java)
                 intent.putExtra("characterName", character?.name)
                 intent.putExtra("characterDescription", character?.desciption)
+                intent.putExtra("USER_NAME", userName)
                 character?.image?.let {
                     intent.putExtra("characterImage", it.toString())
                 }
